@@ -1,5 +1,5 @@
 import React from 'react'
-import { CartIcon, Testing } from '../icons'
+import { CartIcon } from '../icons'
 import { useSelector } from 'react-redux'
 
 const Navbar = () => {
@@ -7,7 +7,7 @@ const Navbar = () => {
   console.log(amount)
   return (
     <nav className='bg-cyan-600 capitalize text-2xl 
-    font-bold text-blue-50 py-5 px-5 flex justify-between'>
+    font-bold text-blue-50 py-5 px-20 flex justify-between'>
         <h3>redux toolkit</h3>
         <div className='relative flex cursor-pointer'>
           <CartIcon/>
