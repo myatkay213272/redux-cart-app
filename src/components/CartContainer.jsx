@@ -1,8 +1,12 @@
 import React from 'react'
-import { useSelector } from 'react-redux'
+import { useSelector ,useDispatch} from 'react-redux'
 import CartItem from './CartItem'
+import { clearCart } from '../feactures/cart/cartSlice'
 
 const CartContainer = () => {
+
+    const dispatch = useDispatch()
+
     const {cartItem,total,amount} = useSelector((store)=>store.cart)
 
     if(amount < 1){
@@ -37,15 +41,17 @@ const CartContainer = () => {
             <hr  className='w-full  max-w-3xl h-1 mx-auto bg-gray-300 border-none mb-4'/>
 
             <h4 className="capitalize font-bold tracking-widest flex justify-between items-center 
-            px-10 md:px-50 text-2xl mb-10 max-w-3xl mx-auto">
+            px-20 md:px-30 text-2xl mb-10 max-w-3xl mx-auto">
             <span>total</span>
-            <span>${total}</span>
+            <span>${total.toFixed(2)}</span>
             </h4>
 
 
             <div className='text-center '>
                 <button className='uppercase border-2 border-red-400 text-red-800  
-                font-bold text-sm tracking-[0.2rem] px-5 py-1  rounded'>
+                font-bold text-sm tracking-[0.2rem] px-5 py-1  rounded'
+                onClick={()=>dispatch(clearCart())}
+                >
                     clear cart
                 </button>
             </div>
