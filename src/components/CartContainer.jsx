@@ -2,6 +2,7 @@ import React from 'react'
 import { useSelector ,useDispatch} from 'react-redux'
 import CartItem from './CartItem'
 import { clearCart } from '../feactures/cart/cartSlice'
+import { openModal } from '../feactures/modal/modalSlice'
 
 const CartContainer = () => {
 
@@ -49,8 +50,8 @@ const CartContainer = () => {
 
             <div className='text-center '>
                 <button className='uppercase border-2 border-red-400 text-red-800  
-                font-bold text-sm tracking-[0.2rem] px-5 py-1  rounded'
-                onClick={()=>dispatch(clearCart())}
+                font-bold text-sm tracking-[0.2rem] px-5 py-1 hover:bg-red-200  transition-all rounded'
+                onClick={()=>dispatch(openModal())}
                 >
                     clear cart
                 </button>
