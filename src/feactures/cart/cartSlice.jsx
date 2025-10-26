@@ -13,11 +13,11 @@ const initialState = {
 }
 
 export const getCartItems = createAsyncThunk('cart/getCartItems',
-    async(thunkAPI)=>{
+    async()=>{
     try{
         // console.log(name)
         // console.log(thunkAPI.getState())
-        thunkAPI.dispatch(openModal())
+        // thunkAPI.dispatch(openModal())
         const resp = await axios(url)
         return resp.data
     }catch(err){
@@ -68,7 +68,7 @@ const cartSlice = createSlice({
                 state.isLoading = false
                 state.cartItem = action.payload
             })
-            .addCase(getCartItems.rejected,(state)=>{
+            .addCase(getCartItems.rejected,(state,action)=>{
                 state.isLoading = false
             })
     }
