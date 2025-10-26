@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux'
 
 const Navbar = () => {
   const amount = useSelector((store)=>store.cart.amount)
-  console.log(amount)
+  // console.log(amount)
   return (
     <nav className='bg-cyan-600 capitalize text-2xl 
     font-bold text-blue-50 py-5 px-20 flex justify-between'>

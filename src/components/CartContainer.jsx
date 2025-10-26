@@ -1,7 +1,6 @@
 import React from 'react'
 import { useSelector ,useDispatch} from 'react-redux'
 import CartItem from './CartItem'
-import { clearCart } from '../feactures/cart/cartSlice'
 import { openModal } from '../feactures/modal/modalSlice'
 
 const CartContainer = () => {
